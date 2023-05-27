@@ -24,10 +24,6 @@
 **채용공고와 관련된 모든 서버 통신 작업을 처리합니다.**
 - `useQuery`와 `useMutation`을 사용하여 서버에서 채용공고를 가져오고, 추가, 수정, 삭제하는 기능을 제공합니다.
 
-- `selectedOption`은 현재 선택된 카테고리(전체, 직무, 학력, 경력, 공고제목, 회사)를 저장하는 상태입니다.
-- `searchingData`는 현재 검색어를 저장하는 상태입니다.
-- `handleCategoryChange`, `handleSearchOptionChange`, `handleSearchInputChange`는 각각 카테고리 선택, 검색 필터 옵션 변경, 검색어 입력 처리를 위한 핸들러 함수입니다.
-
 ### 💻 **JobPostingList Component**
 **병원의 채용공고 목록을 표시하는 컴포넌트입니다.**
 - 미리보기 버튼을 클릭하면 `previewModalOpen`이 true값이 되면서 `PreviewModal` 컴포넌트가 열립니다.
@@ -39,6 +35,17 @@
 
 ### 📄 useJobPostFile Hook
 **특정 채용공고의 파일을 가져오는 데 사용됩니다.**
-- `useQuery를 사용하여 서버에서 채용공고 파일 url을 가져옵니다.`
+- `useQuery`를 사용하여 서버에서 채용공고 파일 url을 가져옵니다.
 - `onClickPdfOpen`함수는 새 창에서 PDF파일을 열기 위해 사용됩니다.
+
+### 💻 **PostEditModal Component**
+**채용공고를 등록하거나 수정하는 기능을 제공하는 컴포넌트입니다.**
+- `useForm`과 `yup`을 사용하여 폼 상태를 관리하고 사용자 입력의 유효성을 검사합니다.
+
+### 💻 **SelectBox Component**
+**채용공고를 등록하는데 있어서 사용자에게 선택 사항을 제공하고, 사용자의 선택을 관리하는 컴포넌트로 중복되는 코드를 재사용하기위해 만들었습니다.**
+
+### 💻 **InputBox Component**
+**채용공고를 등록하는데 있어서 사용자의 텍스트 입력을 받고, 해당 입력을 관리하는 컴포넌트로 중복되는 코드를 재사용하기위해 만들었습니다.**
+
 
