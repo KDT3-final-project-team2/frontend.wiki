@@ -11,3 +11,34 @@
 <div>채용공고 수정, 폐기, 미리보기</div>
 <br/>
 <br/>
+
+**/src/pages/company/CompanyJobPosting.tsx**
+
+### 💻 **CompanyJobPosting Component**
+**병원회원이 자신의 채용 공고를 관리하는 기능을 제공하는 컴포넌트입니다.**
+- `useJobPostManagement` hook을 사용하여 채용공고와 관련된 모든 서버 통신 작업을 처리합니다.
+- `JobPostingList`컴포넌트를 사용하여 채용공고 목록을 표시합니다.
+- `PostEditModal` 컴포넌트를 사용하여 채용공고를 등록하거나 수정하는 기능을 제공합니다. 
+
+### 📄 useJobPostManagement Hook
+**채용공고와 관련된 모든 서버 통신 작업을 처리합니다.**
+- `useQuery`와 `useMutation`을 사용하여 서버에서 채용공고를 가져오고, 추가, 수정, 삭제하는 기능을 제공합니다.
+
+- `selectedOption`은 현재 선택된 카테고리(전체, 직무, 학력, 경력, 공고제목, 회사)를 저장하는 상태입니다.
+- `searchingData`는 현재 검색어를 저장하는 상태입니다.
+- `handleCategoryChange`, `handleSearchOptionChange`, `handleSearchInputChange`는 각각 카테고리 선택, 검색 필터 옵션 변경, 검색어 입력 처리를 위한 핸들러 함수입니다.
+
+### 💻 **JobPostingList Component**
+**병원의 채용공고 목록을 표시하는 컴포넌트입니다.**
+- 미리보기 버튼을 클릭하면 `previewModalOpen`이 true값이 되면서 `PreviewModal` 컴포넌트가 열립니다.
+- 수정 버튼을 클릭하면 `PostEditModal` 컴포넌트가 열립니다. 
+
+### 💻 **PreviewModal Component**
+**선택한 채용공고의 미리보기를 보여주는 모달 창입니다.**
+- `useJobPostFile`과 `useJobPostManagement` hook을 사용하여 특정 채용공고에 대한 정보를 가져옵니다.
+
+### 📄 useJobPostFile Hook
+**특정 채용공고의 파일을 가져오는 데 사용됩니다.**
+- `useQuery를 사용하여 서버에서 채용공고 파일 url을 가져옵니다.`
+- `onClickPdfOpen`함수는 새 창에서 PDF파일을 열기 위해 사용됩니다.
+
